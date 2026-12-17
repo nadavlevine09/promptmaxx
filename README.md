@@ -14,7 +14,7 @@ Start a message with `/promptmaxx` followed by your rough prompt. Claude will:
 2. **Find the gaps.** Missing deliverable, no output format, unclear scope or audience, no examples, too much or too little context, a multi-step task that isn't broken into steps.
 3. **Rewrite the prompt.** Clear task up top, plain asks turned into precise terms (with guesses labeled `assumed:`), concrete format instructions, examples or structure only where they help, filler cut, and your original intent kept.
 4. **Show its work.** A short note on any framing issues, then the improved prompt in a code block with a list of what changed and why.
-5. **Run it.** Claude carries out the improved prompt. If you only wanted the rewritten text (for example, to paste into another tool), it stops after step 4. If the challenge changes what should be built, it asks you before going ahead.
+5. **Run it.** Claude carries out the improved prompt, asking at most 3 questions (one at a time, with a recommended answer) only where the answer changes the result. If you only wanted the rewritten text (for example, to paste into another tool), it stops after step 4. If the challenge changes what should be built, it asks you before going ahead.
 6. **Recap in plain words.** After a task that changed something, it ends with a short "What happened": what was done, a few new terms defined, and what to check.
 
 ## Example

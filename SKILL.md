@@ -32,6 +32,7 @@ Takes a prompt the user is about to send (to this conversation, to an API call, 
 4. **Rewrite applying best practices:**
    - State the task in one clear sentence up top
    - Translate plain-language asks into precise terms: action verbs (change, add, remove — "suggest" gets suggestions, not changes), the exact file, screen or error by name, and what "done" looks like. Keep the user's own words next to any technical term, and label each guess `assumed:` so they can catch a wrong one
+   - Write success criteria as what the person sees or can do afterwards ("clicking Join opens the game screen"), testable and free of implementation choices; keep the *what and why* separate from the *how*
    - Give the reason behind a constraint instead of shouting it (no CRITICAL/MUST); Claude generalizes from the why
    - Add concrete output-format instructions (length, structure, format)
    - Add 1-2 examples if they'd meaningfully disambiguate
@@ -43,6 +44,7 @@ Takes a prompt the user is about to send (to this conversation, to an API call, 
 5. **Show the challenge, then the before/after.** Lead with any framing pushback from step 2 (one or two sentences — don't write an essay). Then present the improved prompt in a code block with a brief list of the mechanical changes made and why.
 
 6. **Then act on the improved prompt** as the actual instructions for the rest of the turn, unless the user only wanted the rewritten text itself (e.g., they're going to paste it into a different tool/API — in that case, stop after step 5). If the challenge step surfaced something that genuinely changes what should be built, ask before proceeding rather than unilaterally substituting your reframing for their request.
+   **Asking vs. assuming:** ask only when the answer would change the result (scope, security, what the user sees); make an informed guess labeled `assumed:` for everything else. At most 3 questions, one at a time. Each is a full question, one plain "why it matters" sentence, then your recommended option first with 2–5 choices.
 
 7. **Recap in plain words.** When the turn finished a task that changed something (files, settings, data, anything published), end with a **What happened** section of 3–5 plain lines: what was done, 1–3 new terms each defined in one line, and what the user should check. Skip it when nothing changed.
 
